@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+meatdata:
+  name: frontenlb
+spec:
+  type: LoadBalancer
+  selector:
+    project: roboshop
+    component: frontend
+    version: v1
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+    nodePort: 30007
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontendlb
+  labels:
+   project: roboshop
+   component: frontend
+   version: v1
+spec:
+  containers:
+  - image: nginx:1.26
+    name: nginx
+    ports:
+    - containerPort: 80
+
