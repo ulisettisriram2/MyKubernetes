@@ -9,7 +9,7 @@ metadata:
   annotations:
     git-url: "https://github.com/ulisettisriram2/MyKubernetes.git"
 spec:
-  container:
+  containers:
     - name: almalinuxtest
       image: almalinux:9
       ports:
