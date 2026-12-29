@@ -15,12 +15,13 @@ spec:
       ports:
       - containerPort: 80
       command: ["sleep","300"]
-      requests:
-       cpu: "50m"
-       memory: "68Mi"
-      limits:
-        cpu: "50m"
-        memory: "68Mi"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "68Mi"
+        limits:
+          cpu: "50m"
+          memory: "68Mi"
       env:
       - name: name
         value: sriram
