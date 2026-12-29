@@ -1,8 +1,13 @@
 apiVersion: v1
+kind: Namespace
+metadata:
+  name: newnamespace
+
+apiVersion: v1
 kind: Pod
 metadata:
   name: annotations
-  namespace: newnamspace
+  namespace: newnamespace
   labels:
     name: sriram
     project: kubernetes
