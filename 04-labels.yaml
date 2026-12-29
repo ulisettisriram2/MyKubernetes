@@ -13,9 +13,10 @@ spec:
       image: nginx:1.26
       ports:
         - containerPort: 80
+      cmd: ["sleep","300"]
       env:
       - name: name
         value: sriram
       - name: place
         value: Amalapuram
-      cmd: ["sleep","300"]
+      
