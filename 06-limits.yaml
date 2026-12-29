@@ -3,7 +3,7 @@ kind: Pod
 metadata:
   name: limitsdemo
   namespace: newnamespace
-  lables:
+  labels:
     name: sriram
     purpose: limitstesting
   annotations:
