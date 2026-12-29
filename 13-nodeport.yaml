@@ -3,8 +3,8 @@ kind: Service
 metadata:
   name: frontendnp
 spec:
+  type: NodePort
   selector:
-    type: NodePort
     project: roboshop
     component: frontend
     version: v1
