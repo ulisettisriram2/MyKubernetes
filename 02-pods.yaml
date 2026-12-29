@@ -3,3 +3,9 @@ kind: Pod
 metadata:
   name: mypod
   namespace: namespacedemo
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.26
+    ports: 
+      - containerPort: 80
