@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: limitsdemo
-  namepace: newnamespace
+  namespace: newnamespace
   lables:
     name: sriram
     purpose: limitstesting
