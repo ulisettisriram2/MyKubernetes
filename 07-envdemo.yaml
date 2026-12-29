@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: envdemo
+  labels:
+    Project: roboshop
+    tier: frontend
+    team: frontend
+spec:
+  containers:
+    - name: nginxenv
+      image: nginx:1.26
+      ports:
+        - containerPort: 80
+      env:
+      - name: name
+        value: sriram
+      - name: place
+        value: Amalapuram
+      command: ["sleep","300"]      
