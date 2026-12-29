@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: annotations
+  namespace: newnamspace
+  labels:
+    name: sriram
+    project: kubernetes
+    course: devops
+    duration: 2 hours per day
+  annotations:
+    git: "https://github.com/ulisettisriram2/MyKubernetes.git"
+    purpose: easy access
+spec:
+  containers:
+    - image: almalinux:9
+      name: annotationstest
+      ports:
+        - containerPort: 80
+      env:
+      - name: name
+        value: sriram
+      command: ["sleep","300"]
