@@ -11,6 +11,8 @@ spec:
     - image: almalinux:9
       name: almalinux
       env: 
-      - name: sriram 
-      - place: Amalapuram
+      - name: name
+        value: sriram 
+      - name: place
+        value: Amalapuram
       command: ["sleep","300"]
