@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
-meatdata:
-  name: frontenlb
+metadata:
+  name: frontendlb
 spec:
   type: LoadBalancer
   selector:
