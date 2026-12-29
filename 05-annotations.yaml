@@ -12,7 +12,7 @@ metadata:
     name: "sriram"
     project: "kubernetes"
     course: "devops"
-    duration: "2 hours per day"
+    duration: "2hoursperday"
   annotations:
     git: "https://github.com/ulisettisriram2/MyKubernetes.git"
     purpose: "easy access"
