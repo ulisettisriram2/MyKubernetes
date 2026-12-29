@@ -10,9 +10,10 @@ spec:
       - containerPort: 80
     - image: almalinux:9
       name: almalinux
+      command: ["sleep","300"]
       env: 
       - name: name
         value: sriram 
       - name: place
         value: Amalapuram
-      command: ["sleep","300"]
+      
