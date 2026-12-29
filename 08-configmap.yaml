@@ -6,4 +6,4 @@ data:
   course: k8s
   trainer: sriram
   duration: 15hrs
-  is_alive: yes
+  is_alive: "yes"
