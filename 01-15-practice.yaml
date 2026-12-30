@@ -77,12 +77,12 @@ spec:
         # - name: project
         #   value: limitstesting
         envFrom:
-        - secretRef:
-          name: secrets-demo
+          - secretRef:
+            name: secrets-demo
       - image: almalinux:9
         name: almalinux
         command: ["sleep","300"]
         envFrom:
-        - configMapRef:
-          name: course-info
+          - configMapRef:
+            name: course-info
 
