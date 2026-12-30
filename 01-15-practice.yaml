@@ -7,6 +7,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: course-info
+  namespace: newtest
 data:
   course: k8s
   trainer: sriram
@@ -17,6 +18,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: secrets-demo
+  namespace: newtest
 type: Opaque
 stringData:
   username: admin
@@ -26,6 +28,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: frontendnp
+  namespace: newtest
 spec:
   type: NodePort
   selector:
@@ -40,6 +43,7 @@ apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
   name: newrs
+  namespace: newtest
   labels:
     app: newfunction
 spec:
@@ -49,7 +53,7 @@ spec:
       app: newfunction
   template:
     metadata:
-      namespace: newtest
+      #namespace: newtest
       labels:
         app: newfunction
       annotations:
