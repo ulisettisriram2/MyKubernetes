@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
-  name: backend
-  labels:
-    tier: backend
-    app: guestbook
+   name: backend
+   labels:
+     tier: backend
+     app: guestbook
 spec:
 - replicas: 3
   selector:
