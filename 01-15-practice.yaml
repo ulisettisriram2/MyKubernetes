@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: newtest
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: course-info
+data:
+  course: k8s
+  trainer: sriram
+  duration: 15hrs
+  is_alive: "yes"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secrets-demo
+type: Opaque
+stringData:
+  username: admin
+  password: super-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontendnp
+spec:
+  type: NodePort
+  selector:
+    app: newfunction
+  ports:
+  - protocol: TCP
+    port: 80 #service port
+    targetPort: 80 #container port
+    nodePort: 30007
+---
+apiVersion: apps/v1
+Kind: ReplicaSet
+metadata:
+  name: newRS
+  labels:
+    app: newfunction
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: newfunction
+  template:
+    metadata:
+      namespace: newtest
+      labels:
+        name: nginx-container
+      annotations:
+        url: "https://github.com/ulisettisriram2/MyKubernetes.git"
+    spec:
+      containers:
+      - image: nginx:1.26
+        name: nginx-container
+        ports:
+        - containerPort: 80
+        command: ["sleep","300"]
+        resources:
+          requests:
+           cpu: "50m"
+           memory: "68Mi"
+          limits:
+           cpu: "50m"
+           memory: "68Mi"
+        env:
+        - name: name
+          value: sriram
+        - name: project
+          value: limitstesting
+        envFrom:
+        - secretRef:
+          name: secrets-demo
+      - image: almalinux:9
+        name: almalinux
+        command: ["sleep","300"]
+        envFrom:
+        - configMapRef:
+          name: course-info
+
