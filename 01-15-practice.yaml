@@ -81,7 +81,7 @@ spec:
               name: secrets-demo
       - image: almalinux:9
         name: almalinux
-        command: ["sleep","300"]
+        command: ["sleep","infynity"]
         envFrom:
           - configMapRef:
               name: course-info
