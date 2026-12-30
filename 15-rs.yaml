@@ -6,7 +6,7 @@ metadata:
      tier: backend
      app: guestbook
 spec:
-- replicas: 3
+  replicas: 3
   selector:
     matchLabels:
       tier: backend
@@ -20,7 +20,16 @@ spec:
       containers:
       - name: mynginx
         image: nginx:1.26  
-- replicas: 2
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: midend
+  labels:
+    tier: midend
+    app: midend
+spec:
+  replicas: 2
   selector:
     matchLabels:
       tier: midend
