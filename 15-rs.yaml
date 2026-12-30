@@ -1,0 +1,46 @@
+apiVersion: app/v1
+kind: ReplicaSet
+metadata:
+  name: backend
+  labels:
+    tier: backend
+    app: guestbook
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: backend
+      app: guestbook
+  template:
+    metadata:
+      labels:
+        tier: backend
+        app: guestbook
+    spec:
+      containers:
+      - name: mynginx
+        image: nginx:1.26
+
+---
+apiVersion: app/v1
+kind: ReplicaSet
+metadata:
+  name: midend
+  labels:
+    tier: midend
+    app: myapp
+spec:    
+  replicas: 2
+  selector:
+    matchLabels:
+      tier: midend
+      app: midend
+  template:
+    metadata:
+      labels:
+        tier: midend
+        app: midend
+    spec:
+      containers:
+      - name: mynginx
+        image: nginx:1.26
