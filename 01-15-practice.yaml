@@ -37,7 +37,7 @@ spec:
     nodePort: 30007
 ---
 apiVersion: apps/v1
-Kind: ReplicaSet
+kind: ReplicaSet
 metadata:
   name: newRS
   labels:
