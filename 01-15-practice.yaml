@@ -39,7 +39,7 @@ spec:
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
-  name: newRS
+  name: newrs
   labels:
     app: newfunction
 spec:
@@ -51,7 +51,7 @@ spec:
     metadata:
       namespace: newtest
       labels:
-        name: nginx-container
+        app: newfunction
       annotations:
         url: "https://github.com/ulisettisriram2/MyKubernetes.git"
     spec:
@@ -60,7 +60,6 @@ spec:
         name: nginx-container
         ports:
         - containerPort: 80
-        command: ["sleep","300"]
         resources:
           requests:
            cpu: "50m"
@@ -68,11 +67,11 @@ spec:
           limits:
            cpu: "50m"
            memory: "68Mi"
-        env:
-        - name: name
-          value: sriram
-        - name: project
-          value: limitstesting
+        # env:
+        # - name: name
+        #   value: sriram
+        # - name: project
+        #   value: limitstesting
         envFrom:
         - secretRef:
           name: secrets-demo
